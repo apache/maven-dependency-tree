@@ -28,7 +28,6 @@ import java.util.Map;
 
 import org.apache.maven.RepositoryUtils;
 import org.apache.maven.artifact.Artifact;
-import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.artifact.resolver.filter.ArtifactFilter;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.project.MavenProject;
@@ -79,8 +78,6 @@ public class DefaultDependencyCollectorBuilder implements DependencyCollectorBui
             MavenProject project = buildingRequest.getProject();
 
             Artifact projectArtifact = project.getArtifact();
-            List<ArtifactRepository> remoteArtifactRepositories = project.getRemoteArtifactRepositories();
-
             RepositorySystemSession repositorySession = buildingRequest.getRepositorySession();
 
             session = new DefaultRepositorySystemSession(repositorySession);
@@ -96,8 +93,7 @@ public class DefaultDependencyCollectorBuilder implements DependencyCollectorBui
 
             org.eclipse.aether.artifact.Artifact aetherArtifact = RepositoryUtils.toArtifact(projectArtifact);
 
-            List<org.eclipse.aether.repository.RemoteRepository> aetherRepos =
-                    RepositoryUtils.toRepos(remoteArtifactRepositories);
+            List<org.eclipse.aether.repository.RemoteRepository> aetherRepos = project.getRemoteProjectRepositories();
 
             CollectRequest collectRequest = new CollectRequest();
             collectRequest.setRootArtifact(aetherArtifact);
