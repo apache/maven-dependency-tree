@@ -31,10 +31,21 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <repositories>
+    <repository>
+      <!-- localhost:* coordinates are served from src/it/mock-repo -->
+      <id>it-mock</id>
+      <url>@it.mock.repo.url@</url>
+      <releases>
+        <checksumPolicy>ignore</checksumPolicy>
+      </releases>
+    </repository>
+  </repositories>
+
   <dependencies>
     <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
+      <groupId>localhost</groupId>
+      <artifactId>leaf-lang</artifactId>
       <version>3.0</version>
     </dependency>
   </dependencies>

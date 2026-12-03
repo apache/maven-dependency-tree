@@ -31,6 +31,17 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <repositories>
+    <repository>
+      <!-- localhost:* coordinates are served from src/it/mock-repo -->
+      <id>it-mock</id>
+      <url>@it.mock.repo.url@</url>
+      <releases>
+        <checksumPolicy>ignore</checksumPolicy>
+      </releases>
+    </repository>
+  </repositories>
+
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -43,8 +54,8 @@
 
   <dependencies>
     <dependency>
-      <groupId>commons-net</groupId>
-      <artifactId>commons-net</artifactId>
+      <groupId>localhost</groupId>
+      <artifactId>leaf-net</artifactId>
       <version>3.2</version>
     </dependency>
     <dependency>
@@ -52,8 +63,8 @@
       <artifactId>module-x</artifactId>
     </dependency>
     <dependency>
-      <groupId>commons-io</groupId>
-      <artifactId>commons-io</artifactId>
+      <groupId>localhost</groupId>
+      <artifactId>leaf-io</artifactId>
       <version>2.7</version>
     </dependency>
   </dependencies>

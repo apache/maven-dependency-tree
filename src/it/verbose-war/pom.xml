@@ -37,6 +37,17 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <repositories>
+    <repository>
+      <!-- localhost:* coordinates are served from src/it/mock-repo -->
+      <id>it-mock</id>
+      <url>@it.mock.repo.url@</url>
+      <releases>
+        <checksumPolicy>ignore</checksumPolicy>
+      </releases>
+    </repository>
+  </repositories>
+
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -73,7 +84,7 @@
       <scope>runtime</scope>
     </dependency>
     <dependency>
-      <groupId>org.apache.xmlgraphics</groupId>
+      <groupId>localhost</groupId>
       <artifactId>batik-bridge</artifactId>
       <version>1.7</version>
     </dependency>
