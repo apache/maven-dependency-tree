@@ -18,11 +18,12 @@
  */
 package org.apache.maven.shared.dependency.graph.traversal;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
 
 import org.apache.maven.shared.dependency.graph.DependencyNode;
 import org.apache.maven.shared.dependency.graph.internal.DefaultDependencyNode;
@@ -44,7 +45,7 @@ public class BuildingDependencyNodeVisitor implements DependencyNodeVisitor {
     /**
      * The resultant tree parent nodes for the currently visited node.
      */
-    private final Stack<DefaultDependencyNode> parentNodes;
+    private final Deque<DefaultDependencyNode> parentNodes;
 
     /**
      * The children accumulated so far for each node of the resultant tree, keyed by node identity since the clones
@@ -76,7 +77,7 @@ public class BuildingDependencyNodeVisitor implements DependencyNodeVisitor {
     public BuildingDependencyNodeVisitor(DependencyNodeVisitor visitor) {
         this.visitor = visitor;
 
-        parentNodes = new Stack<>();
+        parentNodes = new ArrayDeque<>();
         childrenByNode = new IdentityHashMap<>();
     }
 
@@ -97,7 +98,7 @@ public class BuildingDependencyNodeVisitor implements DependencyNodeVisitor {
                 node.getOptional(),
                 node.getExclusions());
 
-        if (parentNodes.empty()) {
+        if (parentNodes.isEmpty()) {
             rootNode = newNode;
         } else {
             DefaultDependencyNode parentNode = parentNodes.peek();
@@ -119,7 +120,7 @@ public class BuildingDependencyNodeVisitor implements DependencyNodeVisitor {
         childrenByNode.remove(newNode);
 
         // apply the visitor to the resultant tree on the last visit
-        if (parentNodes.empty() && visitor != null) {
+        if (parentNodes.isEmpty() && visitor != null) {
             rootNode.accept(visitor);
         }
 
