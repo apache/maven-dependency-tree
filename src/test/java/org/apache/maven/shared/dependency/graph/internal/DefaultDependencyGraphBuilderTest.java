@@ -21,6 +21,7 @@ package org.apache.maven.shared.dependency.graph.internal;
 import java.lang.reflect.Method;
 import java.util.Collections;
 
+import org.apache.maven.artifact.resolver.filter.ArtifactFilter;
 import org.apache.maven.shared.dependency.graph.DependencyNode;
 import org.eclipse.aether.graph.Dependency;
 import org.junit.jupiter.api.Test;
@@ -56,7 +57,7 @@ class DefaultDependencyGraphBuilderTest {
                 DependencyNode.class,
                 org.eclipse.aether.graph.DependencyNode.class,
                 org.apache.maven.artifact.Artifact.class,
-                org.apache.maven.artifact.resolver.filter.ArtifactFilter.class);
+                ArtifactFilter.class);
         buildDependencyNode.setAccessible(true);
 
         DependencyNode result = (DependencyNode)
