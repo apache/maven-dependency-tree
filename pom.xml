@@ -168,6 +168,7 @@
             <configuration>
               <projectsDirectory>src/it</projectsDirectory>
               <cloneClean>true</cloneClean>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
             </configuration>
             <executions>
               <execution>
